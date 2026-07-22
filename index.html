@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Omen Chain Cipher</title>
+  <meta name="description" content="An offline omen-reading deduction puzzle. Read the signs on ancient stones, build the hidden order, and solve 50 oracle rituals.">
+  <style>
+    :root {
+      --bg: #14161e;
+      --panel: #1e2235;
+      --panel-alt: #272a3f;
+      --text: #f5f5f5;
+      --muted: #b5b5c2;
+      --accent: #ffd889;
+      --accent-2: #6b7a9a;
+      --success: #6ddd99;
+      --danger: #ee6756;
+      --line: rgba(255,255,255,.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    main { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 80px 20px 60px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: 52px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero .subtitle {
+      font-size: 20px;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+    .hero .intro {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* Screenshots */
+    .screens { padding: 40px 0; }
+    .screens h2, section h2 {
+      font-size: 30px;
+      font-weight: 700;
+      margin-bottom: 28px;
+      text-align: center;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .shot-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .shot-card img { width: 100%; display: block; }
+    .shot-card h3 { font-size: 15px; padding: 12px 14px 4px; }
+    .shot-card p { font-size: 13px; color: var(--muted); padding: 0 14px 14px; }
+
+    /* About */
+    .about { padding: 40px 0; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 28px;
+    }
+    .card p { margin-bottom: 14px; color: var(--muted); }
+    .card p:last-child { margin-bottom: 0; }
+    .card strong { color: var(--text); }
+
+    /* How to Play */
+    .howto { padding: 40px 0; }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feature-card {
+      background: var(--panel-alt);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .step {
+      display: inline-block;
+      width: 32px; height: 32px;
+      line-height: 32px;
+      text-align: center;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--bg);
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    .feature-card h3 { font-size: 17px; margin-bottom: 8px; }
+    .feature-card p { font-size: 14px; color: var(--muted); }
+
+    /* Support */
+    .support { padding: 40px 0; }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    /* App Info */
+    .info { padding: 40px 0; }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .info-grid > div {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .info-grid .label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 4px;
+    }
+    .info-grid .value { font-size: 15px; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 30px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer > div { margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <div class="badge">Games / Puzzle / Deduction</div>
+      <h1>Omen Chain Cipher</h1>
+      <p class="subtitle">Read the signs. Build the order.</p>
+      <p class="intro">An offline omen-reading deduction puzzle. Tap ancient omen stones to reveal their clues, then arrange the elements into the hidden order. 50 oracle rituals across five cities. No ads, no internet, no accounts.</p>
+    </header>
+
+    <section class="screens">
+      <h2>Screenshots</h2>
+      <div class="grid">
+        <div class="shot-card">
+          <img src="screenshots_65/01_menu.png" alt="Main menu of Omen Chain Cipher">
+          <h3>Main Menu</h3>
+          <p>Choose Enter Sanctuary, Levels, or Settings from the home screen.</p>
+        </div>
+        <div class="shot-card">
+          <img src="screenshots_65/02_game1.png" alt="Tutorial ritual with omen stones">
+          <h3>Tutorial Ritual</h3>
+          <p>Level 1 guides you through reading stones and building the first order.</p>
+        </div>
+        <div class="shot-card">
+          <img src="screenshots_65/03_game2.png" alt="Corinth ritual with five elements">
+          <h3>Corinth Ritual</h3>
+          <p>Five elements and four-slot orders. More clues, longer chains to deduce.</p>
+        </div>
+        <div class="shot-card">
+          <img src="screenshots_65/04_game3.png" alt="Thebes ritual with six elements">
+          <h3>Thebes Ritual</h3>
+          <p>Six elements and five-slot orders under a tighter time limit.</p>
+        </div>
+        <div class="shot-card">
+          <img src="screenshots_65/05_game_success.png" alt="Sparta ritual with seven elements">
+          <h3>Sparta Ritual</h3>
+          <p>Seven elements and six-slot orders. The final chapter of the oracle.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about">
+      <h2>About Omen Chain Cipher</h2>
+      <div class="card">
+        <p><strong>Omen Chain Cipher</strong> is a single-player deduction puzzle built with SpriteKit. Each level presents a visitor's question at an ancient oracle. Five omen stones sit on the altar, each hiding a clue that links elements in a hidden order.</p>
+        <p>The game spans <strong>50 levels</strong> across five chapters &mdash; Megara, Corinth, Thebes, Athens, and Sparta. Levels 1&ndash;3 are tutorial rituals with step-by-step guides showing which stone to tap and which element to choose. From level 4 onward, you must read the clues yourself and deduce the correct order.</p>
+        <p>Each ritual offers 4 to 7 elements (Ember, Vessel, Iron, Dawn, Tide, Crown, Dust) and a hidden sequence of 2 to 7 slots. Five omen stones carry clues about adjacent links in the chain. Tap a stone to reveal its sign, then tap elements in the order you believe is correct. Check Order to confirm.</p>
+      </div>
+    </section>
+
+    <section class="howto">
+      <h2>How to Play</h2>
+      <div class="features">
+        <div class="feature-card">
+          <span class="step">1</span>
+          <h3>Enter the Sanctuary</h3>
+          <p>Tap Enter Sanctuary on the main menu to continue from your highest unlocked ritual, or visit Levels to pick any unlocked stage.</p>
+        </div>
+        <div class="feature-card">
+          <span class="step">2</span>
+          <h3>Read the Question</h3>
+          <p>The top bar shows the ritual number, chapter, and a countdown timer. The visitor's question and background appear below.</p>
+        </div>
+        <div class="feature-card">
+          <span class="step">3</span>
+          <h3>Tap Omen Stones</h3>
+          <p>Tap each sealed stone to reveal its clue. Each clue describes a link between two adjacent elements in the hidden order.</p>
+        </div>
+        <div class="feature-card">
+          <span class="step">4</span>
+          <h3>Build the Order</h3>
+          <p>Tap elements at the bottom to append them to your sequence, left to right. Use Clear Order to restart if needed.</p>
+        </div>
+        <div class="feature-card">
+          <span class="step">5</span>
+          <h3>Check Order</h3>
+          <p>Once all stones are revealed and your order is complete, tap Check Order. A favorable omen unlocks the next ritual.</p>
+        </div>
+        <div class="feature-card">
+          <span class="step">6</span>
+          <h3>Beat the Timer</h3>
+          <p>Each ritual has a time limit (60 to 120 seconds). If the hourglass empties, the oracle falls silent. Retry or move on.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="support">
+      <h2>Support</h2>
+      <div class="feature-grid">
+        <div class="card">
+          <h3>How do I play?</h3>
+          <p>Tap omen stones to reveal clues, then tap elements in the correct order. Tutorial rituals (1&ndash;3) show glowing guides. Later rituals only describe the clues &mdash; deduce the chain yourself.</p>
+        </div>
+        <div class="card">
+          <h3>Does it need internet?</h3>
+          <p>No. Omen Chain Cipher is fully offline. No ads, no in-app purchases, no accounts, no analytics, no tracking.</p>
+        </div>
+        <div class="card">
+          <h3>Need help?</h3>
+          <p>Visit the App Store product page for Omen Chain Cipher to contact support after release.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="info">
+      <h2>App Information</h2>
+      <div class="info-grid">
+        <div><span class="label">Genre</span><div class="value">Games / Puzzle</div></div>
+        <div><span class="label">Compatibility</span><div class="value">iOS 15.0 or later</div></div>
+        <div><span class="label">Device Support</span><div class="value">iPhone only</div></div>
+        <div><span class="label">Age Rating</span><div class="value">4+</div></div>
+        <div><span class="label">Version</span><div class="value">1.0</div></div>
+        <div><span class="label">Language</span><div class="value">English</div></div>
+        <div><span class="label">Privacy</span><div class="value">No data collected</div></div>
+        <div><span class="label">Bundle ID</span><div class="value">com.rosewood.omenchaincipher.game</div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>&copy; 2026 Omen Chain Cipher. All rights reserved.</div>
+    <div><a href="/privacy.html">Privacy Policy</a></div>
+  </footer>
+</body>
+</html>
